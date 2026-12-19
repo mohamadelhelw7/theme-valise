@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.1.2
+- **Fixed: every add to cart was recorded twice** in Meta (and Google Ads). Shopify's pixels count a product form submit as an add to cart and count the cart request too, and Add to cart submitted its form before sending the request. Add to cart, the sticky bar and quick add now add straight from the click, without submitting the form, so each add is recorded once. Pressing Enter in the quantity box still adds once.
+
 ## 2.1.1
 - Fixed: upsells were hidden on stores where Shopify has no product suggestions yet, which is every new store. The upsell blocks, Frequently bought together, the product recommendations section and the cart suggestions now show other products from the same collection, or from the whole store, until Shopify has suggestions.
 - Products you pick in an upsell are now always shown, whatever the Products setting says.

@@ -316,10 +316,12 @@
   }
   customElements.define('cart-upsell', CartUpsell);
 
-  document.addEventListener('submit', async (event) => {
-    const form = event.target.closest('form[data-product-form]');
-    if (!form) return;
-    event.preventDefault();
+  // Add to cart runs from the button click, without submitting the form.
+  // Shopify's pixels count a product form submit as an add to cart and count the cart request too,
+  // so a submit plus the request recorded every add twice. A submit (Enter in a field) still works.
+  const addFromForm = async (form) => {
+    // Parts of the page can stop or change the add by cancelling this event
+    if (!form.dispatchEvent(new CustomEvent('product:before-add', { bubbles: true, cancelable: true, detail: { form } }))) return;
     const missing = Array.from(form.elements).find(
       (el) => el.hasAttribute && el.hasAttribute('data-required-property') && !el.disabled && !String(el.value || '').trim()
     );
@@ -361,6 +363,19 @@
     } finally {
       button?.removeAttribute('aria-busy');
     }
+  };
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest && event.target.closest('button[type="submit"], input[type="submit"]');
+    const form = button && button.form;
+    if (!form || !form.matches('form[data-product-form]')) return;
+    event.preventDefault();
+    addFromForm(form);
+  });
+  document.addEventListener('submit', (event) => {
+    const form = event.target.closest('form[data-product-form]');
+    if (!form) return;
+    event.preventDefault();
+    addFromForm(form);
   });
 
   class BundleAdd extends HTMLElement {
