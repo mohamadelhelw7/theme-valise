@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.1.3
+- **Fixed: ticked add-ons were not added to the cart.** The add-ons offered under Add to cart (upsell checkboxes) were skipped when Add to cart was pressed, so only the product went into the cart. They are now added with it.
+
 ## 2.1.2
 - **Fixed: every add to cart was recorded twice** in Meta (and Google Ads). Shopify's pixels count a product form submit as an add to cart and count the cart request too, and Add to cart submitted its form before sending the request. Add to cart, the sticky bar and quick add now add straight from the click, without submitting the form, so each add is recorded once. Pressing Enter in the quantity box still adds once.
 
