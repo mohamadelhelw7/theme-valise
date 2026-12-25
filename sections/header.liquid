@@ -98,7 +98,7 @@
 
     <div class="site-header__logo-wrap">
       {%- if request.page_type == 'index' -%}
-        <h1 class="visually-hidden">{{ shop.name | escape }}</h1>
+        <h1 class="visually-hidden">{{ settings.site_name | default: shop.name | escape }}</h1>
       {%- endif -%}
       <a href="{{ routes.root_url }}" class="site-header__logo">
         {%- if section.settings.logo -%}
@@ -126,7 +126,7 @@
           {%- endif -%}
         {%- else -%}
           <span class="site-header__wordmark">
-            {{- section.settings.wordmark | default: shop.name | escape -}}
+            {{- section.settings.wordmark | default: settings.site_name | default: shop.name | escape -}}
             {%- if section.settings.show_dot -%}<span class="site-header__dot" aria-hidden="true">.</span>{%- endif -%}
           </span>
         {%- endif -%}
@@ -217,7 +217,7 @@
 <dialog id="{{ drawer_id }}" class="modal drawer drawer--start menu-drawer color-{{ section.settings.color_scheme }}" aria-label="{{ 'general.header.menu' | t }}">
   <div class="menu-drawer__inner">
     <div class="menu-drawer__header">
-      <span class="site-header__wordmark menu-drawer__brand">{{ section.settings.wordmark | default: shop.name | escape }}</span>
+      <span class="site-header__wordmark menu-drawer__brand">{{ section.settings.wordmark | default: settings.site_name | default: shop.name | escape }}</span>
       <button type="button" class="icon-button" data-modal-close aria-label="{{ 'general.accessibility.close' | t }}">
         {% render 'icon', icon: 'close' %}
       </button>

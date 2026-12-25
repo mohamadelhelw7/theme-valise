@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.1.4
+- New: Theme settings → Store name → Store name on the site. The header, footer and menus show it instead of the name in Shopify settings (it starts as Valise). The password page still shows the name in Shopify settings.
+
 ## 2.1.3
 - **Fixed: ticked add-ons were not added to the cart.** The add-ons offered under Add to cart (upsell checkboxes) were skipped when Add to cart was pressed, so only the product went into the cart. They are now added with it.
 

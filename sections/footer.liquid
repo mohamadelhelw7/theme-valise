@@ -7,7 +7,7 @@
     <div class="site-footer__bottom">
       <p class="site-footer__copyright">
         &copy; {{ 'now' | date: '%Y' }}
-        {{ shop.name | link_to: routes.root_url }}
+        {{ settings.site_name | default: shop.name | link_to: routes.root_url }}
         {%- if section.settings.show_powered_by %} · {{ powered_by_link }}{% endif -%}
       </p>
 
@@ -50,7 +50,7 @@
               | image_tag: widths: '400, 800', sizes: '320px', loading: 'lazy', alt: shop.name, class: 'site-footer__closing-logo'
             }}
           {%- else -%}
-            <p class="site-footer__closing-wordmark">{{ shop.name | escape }}</p>
+            <p class="site-footer__closing-wordmark">{{ settings.site_name | default: shop.name | escape }}</p>
           {%- endif -%}
         {%- endif -%}
         {%- if section.settings.closing_text != blank -%}

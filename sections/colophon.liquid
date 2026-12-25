@@ -16,7 +16,7 @@
 
     <div class="colophon__columns">
       <div class="colophon__brand">
-        <span class="colophon__wordmark">{{ section.settings.wordmark | default: shop.name | escape }}</span>
+        <span class="colophon__wordmark">{{ section.settings.wordmark | default: settings.site_name | default: shop.name | escape }}</span>
         {%- if section.settings.text != blank -%}
           <div class="colophon__text rte">{{ section.settings.text }}</div>
         {%- endif -%}
@@ -45,7 +45,7 @@
     </div>
 
     <div class="colophon__bottom">
-      <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</span>
+      <span>&copy; {{ 'now' | date: '%Y' }} {{ settings.site_name | default: shop.name | escape }}</span>
       {%- if section.settings.show_social -%}
         {% render 'social-icons' %}
       {%- endif -%}

@@ -28,14 +28,14 @@
 
     <a href="{{ routes.root_url }}" class="gallery-header__brand">
       {%- if section.settings.logo != blank -%}
-        {%- assign logo_alt = section.settings.logo.alt | default: shop.name | escape -%}
+        {%- assign logo_alt = section.settings.logo.alt | default: settings.site_name | default: shop.name | escape -%}
         {{
           section.settings.logo
           | image_url: width: 600
           | image_tag: widths: '200, 300, 400, 600', sizes: '(min-width: 750px) 180px, 140px', alt: logo_alt, loading: 'eager', class: 'gallery-header__logo'
         }}
       {%- else -%}
-        <span class="gallery-header__wordmark">{{ section.settings.wordmark | default: shop.name | escape }}</span>
+        <span class="gallery-header__wordmark">{{ section.settings.wordmark | default: settings.site_name | default: shop.name | escape }}</span>
       {%- endif -%}
     </a>
 
@@ -56,7 +56,7 @@
 <dialog id="IndexOverlay" class="modal index-overlay color-{{ section.settings.index_scheme }}" aria-label="{{ 'general.header.index' | t }}">
   <div class="index-overlay__top page-width">
     <span class="index-overlay__label">{{ 'general.header.index' | t }}</span>
-    <span class="gallery-header__wordmark index-overlay__brand" aria-hidden="true">{{ section.settings.wordmark | default: shop.name | escape }}</span>
+    <span class="gallery-header__wordmark index-overlay__brand" aria-hidden="true">{{ section.settings.wordmark | default: settings.site_name | default: shop.name | escape }}</span>
     <button type="button" class="gallery-header__link" data-modal-close>{{ 'general.accessibility.close' | t }}</button>
   </div>
 

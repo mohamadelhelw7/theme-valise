@@ -14,7 +14,7 @@
         | image_tag: widths: '250, 500', sizes: '250px', loading: 'lazy', alt: shop.name, class: 'footer-brand__logo-image'
       }}
     {%- else -%}
-      <span class="footer-brand__wordmark">{{ block.settings.wordmark | default: shop.name | escape }}</span>
+      <span class="footer-brand__wordmark">{{ block.settings.wordmark | default: settings.site_name | default: shop.name | escape }}</span>
     {%- endif -%}
   </a>
   {%- if block.settings.text != blank -%}

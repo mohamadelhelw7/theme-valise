@@ -2,10 +2,22 @@
   {
     "name": "theme_info",
     "theme_name": "Valise",
-    "theme_version": "2.1.3",
+    "theme_version": "2.1.4",
     "theme_author": "Mohamed Elhelw",
     "theme_documentation_url": "https://github.com/mohamadelhelw7/theme-valise",
     "theme_support_url": "https://github.com/mohamadelhelw7/theme-valise"
+  },
+  {
+    "name": "Store name",
+    "settings": [
+      {
+        "type": "text",
+        "id": "site_name",
+        "label": "Store name on the site",
+        "default": "Valise",
+        "info": "Shows in the header, footer and menus instead of the name in Shopify settings. Leave it empty to use that name. The password page always shows the name in Shopify settings."
+      }
+    ]
   },
   {
     "name": "Colors",
